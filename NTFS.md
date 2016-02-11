@@ -1,31 +1,26 @@
 # NTFS (New Technology File System)
 
-## NTFS Volume Boot Record
+## NTFS Volume Boot Record ($Boot file, or MFT entry 7)
+https://technet.microsoft.com/en-us/library/cc977221.aspx
 
 | Offset | Length | Value     | Value Format            | Notes |
 | ------ | ------ | --------- | ----------------------- | ----- |
-| 0      | 3      |           |                         | Jump Instruction |
+| 0      | 3      |           |                         | Assembly Instruction to Jump to boot |
 | 3      | 8      | NTFS      | ASCII String            | VBR Signature |
 | 11     | 2      |           | Unsigned 16-bit Integer | Bytes per sector |
-| 13     | 1      |           |                         | logical sectors per cluster |
-| 14     | 2      |           | Unsigned 16-bit Integer | Reserved logical sectors |
-| 16     | 1      |           |                         | Number of FATs |
-| 17     | 2      |           | Unsigned 16-bit Integer | Root directory entries |
-| 19     | 2      |           | Unsigned 16-bit Integer | Total logical sectors |
+| 13     | 1      |           |                         | Sectors per cluster |
+| 14     | 2      |           | Unsigned 16-bit Integer | Reserved sectors |
+| 16     | 5      | 0         |                         | Unused |
 | 21     | 1      |           |                         | Media descriptor |
-| 22     | 2      |           | Unsigned 16-bit Integer | Logical sectors per FAT |
-| 24     | 2      |           | Unsigned 16-bit Integer | Physical sectors per track |
+| 22     | 2      | 0         |                         | Unused |
+| 24     | 2      |           | Unsigned 16-bit Integer | Sectors per track |
 | 26     | 2      |           | Unsigned 16-bit Integer | Number of heads |
 | 28     | 4      |           | Unsigned 32-bit Integer | Hidden sectors | 
-| 32     | 4      |           | Unsigned 32-bit Integer | Large total logical sectors |
-| 36     | 1      |           |                         | Physical Drive Number |
-| 37     | 1      |           |                         | Flags |
-| 38     | 1      |           |                         | Extended boot signature |
-| 39     | 1      |           |                         | Reserved |
+| 32     | 8      |           |                         | Unused |
 | 40     | 8      |           | Unsigned 64-bit Integer | Sectors in Volume |
-| 48     | 8      |           | Unsigned 64-bit Integer | MFT first cluster number |
-| 56     | 8      |           | Unsigned 64-bit Integer | MFT mirror first cluster number |
-| 64     | 4      |           | Unsigned 32-bit Integer | MFT record size |
+| 48     | 8      |           | Unsigned 64-bit Integer | Logical cluster number of $MFT |
+| 56     | 8      |           | Unsigned 64-bit Integer | Logical cluster number of $MFTMirr |
+| 64     | 4      |           | Unsigned 32-bit Integer | File record size |
 | 68     | 4      |           | Unsigned 32-bit Integer | Index block size |
 | 72     | 8      |           |                         | Volume Serial Number |
 | 80     | 4      |           |                         | Checksum |
