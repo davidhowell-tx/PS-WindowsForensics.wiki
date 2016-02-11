@@ -25,10 +25,6 @@ https://technet.microsoft.com/en-us/library/cc977221.aspx
 | 72     | 8      |           |                         | Volume Serial Number |
 | 80     | 4      |           |                         | Checksum |
 
-## Fixup Values
-Fixups are used in NTFS for additional reliability. The primary purpose is to act as a method to verify a sector is not bad.
-When a large (multi-sector) data structure is present, a fixup array is created. A 2-byte fixup signature is generated, for example 0xDEAD. Each sector in the structure has the fixup signature written to the last 2 bytes of the sector, and the original values are stored in the fixup array. When the data is accessed, it is verified the fixup signatures match the last 2 bytes of each sector before substituting the original data back into its place.
-
 ## MFT [FILE] Record
 | Offset | Length | Value     | Value Format            | Notes |
 | ------ | ------ | --------- | ----------------------- | ----- |
@@ -46,3 +42,9 @@ When a large (multi-sector) data structure is present, a fixup array is created.
 | 40     | 2      |           | Unsigned 16-bit Integer | Next Attribute ID (should tell you the number of current attributes) |
 | 42     | 2      |           |                         | Padding |
 | 44     | 4      |           | Unsigned 32-bit Integer | MFT record number |
+| 48     |        |           |                         | Fixup array (if exists), then attribute array |
+
+## Fixup Values
+Fixups are used in NTFS for additional reliability. The primary purpose is to act as a method to verify a sector is not bad.
+When a large (multi-sector) data structure is present, a fixup array is created. A 2-byte fixup signature is generated, for example 0xDEAD. Each sector in the structure has the fixup signature written to the last 2 bytes of the sector, and the original values are stored in the fixup array. When the data is accessed, it is verified the fixup signatures match the last 2 bytes of each sector before substituting the original data back into its place.
+
